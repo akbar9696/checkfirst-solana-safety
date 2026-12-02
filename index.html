@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CheckFirst — Is this Solana coin safe?</title>
+<meta name="description" content="Paste a Solana token address and get a plain-English safety answer: Safe, Be Careful, or Risky. Built for beginners, powered by CoinGecko API data.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="shield" aria-hidden="true">✓</span>
+    <span class="brand-name">CheckFirst</span>
+  </div>
+  <span class="topbar-tag">Solana safety checker</span>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Is this coin safe?</h1>
+    <p class="hero-sub">Paste a Solana token address. We check the things scammers hide — in plain English, no trader jargon.</p>
+
+    <form id="check-form" class="checker" autocomplete="off">
+      <label for="ca-input">Token address (CA)</label>
+      <div class="input-row">
+        <input id="ca-input" type="text" inputmode="text" spellcheck="false"
+          placeholder="Paste the contract address here…" aria-label="Token address">
+        <button id="check-btn" type="submit">Check it</button>
+      </div>
+      <p class="hint">Not sure where to find it? The address is the long string of letters and numbers on the token's official page — never trust one from a random DM.</p>
+      <div class="examples">
+        <span>Try one:</span>
+        <button type="button" class="chip" data-ca="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">Jupiter (JUP)</button>
+        <button type="button" class="chip" data-ca="6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN">OFFICIAL TRUMP</button>
+      </div>
+    </form>
+
+    <p id="status" class="status" role="status" hidden></p>
+    <p id="error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section id="result" class="result" hidden>
+    <div id="verdict" class="verdict">
+      <div id="verdict-dot" class="verdict-dot" aria-hidden="true"></div>
+      <div>
+        <p class="verdict-label">Verdict</p>
+        <h2 id="verdict-word">—</h2>
+        <p id="verdict-summary" class="verdict-summary">—</p>
+      </div>
+    </div>
+
+    <div class="token-line">
+      <img id="token-img" class="token-img" alt="" hidden>
+      <div>
+        <p id="token-name" class="token-name">—</p>
+        <p id="token-meta" class="token-meta">—</p>
+      </div>
+      <button id="copy-ca" class="copy-btn" type="button">Copy address</button>
+    </div>
+
+    <h3>Why we say this</h3>
+    <ul id="checks" class="checks"></ul>
+
+    <h3>Key numbers, explained</h3>
+    <div id="numbers" class="numbers"></div>
+
+    <p id="sources" class="sources"></p>
+    <button id="check-another" class="secondary-btn" type="button">Check another coin</button>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>You paste the address.</strong> One token, one question: is it safe?</li>
+      <li><strong>We ask the public record.</strong> Live price and liquidity from the CoinGecko API, plus a safety report from RugCheck.</li>
+      <li><strong>You get a straight answer.</strong> Safe, Be Careful, or Risky — with the reasons in words anyone can understand.</li>
+    </ol>
+  </section>
+
+  <section class="learn">
+    <h2>Learn: 4 scams to spot in 30 seconds</h2>
+    <div class="scam-grid">
+      <article class="scam">
+        <h3>🪤 The rug pull</h3>
+        <p>The creators quietly remove all the money backing the coin, and the price crashes to zero.</p>
+        <p class="spot"><strong>Spot it:</strong> tiny liquidity, or liquidity that nobody has locked.</p>
+      </article>
+      <article class="scam">
+        <h3>🍯 The honeypot</h3>
+        <p>You can buy, but you can never sell. The price only ever goes up — until the creators cash out.</p>
+        <p class="spot"><strong>Spot it:</strong> a hidden sell tax, or a freeze switch the creators still control.</p>
+      </article>
+      <article class="scam">
+        <h3>🎭 The copycat</h3>
+        <p>A fake token copies a famous coin's name and logo. Only the address is different — and almost nobody checks it.</p>
+        <p class="spot"><strong>Spot it:</strong> always compare the address with the project's official page.</p>
+      </article>
+      <article class="scam">
+        <h3>🖨️ The money printer</h3>
+        <p>The creators kept the power to print unlimited new coins, then flood the market and crash your share.</p>
+        <p class="spot"><strong>Spot it:</strong> if mint authority is still switched on, walk away.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="history-wrap">
+    <h2>Your recent checks</h2>
+    <ul id="history" class="history"></ul>
+    <p id="history-empty" class="muted">Nothing yet — your checks stay on your device, never sent anywhere.</p>
+  </section>
+
+  <details class="settings">
+    <summary>Settings: use my CoinGecko API key (optional)</summary>
+    <p>Without a key, CheckFirst uses the free public CoinGecko onchain endpoints. If you have a CoinGecko API key, paste it here to use the faster Pro endpoints instead. The key is stored only in your browser (localStorage) and is never sent anywhere except to CoinGecko.</p>
+    <div class="input-row">
+      <input id="key-input" type="password" placeholder="CG-…" aria-label="CoinGecko API key" autocomplete="off">
+      <button id="save-key" type="button">Save key</button>
+    </div>
+    <p id="key-status" class="muted"></p>
+  </details>
+</main>
+
+<footer>
+  <p>Data by <strong>CoinGecko API</strong> · Safety report by RugCheck</p>
+  <p class="muted">CheckFirst is a learning tool, not financial advice. Always do your own research before buying anything.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
