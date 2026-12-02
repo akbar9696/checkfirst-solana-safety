@@ -4,6 +4,8 @@ A safety checker for Solana tokens, built for **beginners**. Paste a token addre
 
 Live demo: **https://akbar9696.github.io/checkfirst-solana-safety/**
 
+Demo video: **https://www.youtube.com/watch?v=CEevHuh0AkI** (1:06, English narration)
+
 Try it: `?ca=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN` (Jupiter) or `?ca=6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN` (OFFICIAL TRUMP)
 
 ## What it checks
